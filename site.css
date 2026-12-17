@@ -1,0 +1,147 @@
+/* Tosun'u Kurtar! sitesi
+   Yön: oyuncu, dürüst, sıcak. Dünya: toprak altındaki bulmaca odası (toprak, taş, altın pim).
+   Sayfa sakin ve sıcak kâğıt tonunda; renk yalnızca kahraman sahnesinde (oyunun kendisi) ve altın pimde. */
+@font-face {
+  font-family: "Baloo 2"; src: url("font/Baloo2.ttf") format("truetype");
+  font-weight: 400 800; font-display: swap;
+}
+:root {
+  --bg: #f7f4ee; --card: #fdfbf7; --raised: #efe9df;
+  --line: rgba(31, 27, 22, 0.08); --line-strong: rgba(31, 27, 22, 0.14);
+  --text: #1f1b16; --text-2: #5e554a; --text-3: #7b7266;
+  --gold: #ffcd3c; --gold-hover: #f6c12a; --gold-ink: #5a3d00; --on-gold: #3a2700;
+  --earth: #604441;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --page: 1200px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font: 400 17px/28px "Baloo 2", system-ui, sans-serif; color: var(--text); background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 32px; }
+
+/* gezinme */
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(247, 244, 238, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color 180ms var(--ease); }
+.nav.scrolled { border-bottom-color: var(--line); }
+.nav .wrap { height: 64px; display: flex; align-items: center; gap: 32px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 18px; line-height: 1; }
+.brand img { width: 28px; height: 28px; border-radius: 8px; }
+.nav-links { display: flex; gap: 24px; margin-left: auto; align-items: center; }
+.nav-links a { text-decoration: none; font-size: 15px; color: var(--text-2); transition: color 160ms var(--ease); }
+.nav-links a:hover { color: var(--text); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 20px; border-radius: 10px;
+  font: 500 16px/1 "Baloo 2", system-ui, sans-serif; text-decoration: none; cursor: pointer; border: 0;
+  transition: background-color 160ms var(--ease), transform 120ms var(--ease);
+}
+.btn:active { transform: scale(0.98); }
+.btn-gold { background: var(--gold); color: var(--on-gold); box-shadow: inset 0 -2px 0 rgba(90, 61, 0, 0.25); }
+.btn-gold:hover { background: var(--gold-hover); }
+.btn-quiet { background: var(--card); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.btn-quiet:hover { background: var(--raised); }
+.btn-sm { height: 36px; padding: 0 16px; font-size: 15px; border-radius: 8px; }
+
+/* kahraman */
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; min-height: min(calc(100svh - 64px), 760px); padding-top: 32px; padding-bottom: 32px; }
+.hero h1 { font-size: 60px; line-height: 1.04; font-weight: 500; letter-spacing: -0.02em; max-width: 12ch; }
+.hero .sub { margin-top: 24px; font-size: 19px; line-height: 30px; color: var(--text-2); max-width: 34rem; }
+.actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+
+.scene { position: relative; }
+.scene-bg {
+  position: relative; overflow: hidden; border-radius: 24px; background: var(--earth); aspect-ratio: 5 / 6;
+  box-shadow: inset 0 0 0 6px #b9c2c6, inset 0 0 0 7px rgba(0, 0, 0, 0.18);
+}
+.scene-bg::before {   /* oyundaki toprak dokusu */
+  content: ""; position: absolute; inset: 0; background: url("img/toprak.png") 0 0 / 96px; opacity: 0.22;
+}
+.phone {
+  position: absolute; left: 50%; top: 9%; width: 54%; transform: translateX(-30%);
+  background: #1f1b16; padding: 10px; border-radius: 40px; box-shadow: 0 24px 48px rgba(31, 18, 10, 0.35);
+}
+.phone img { width: 100%; aspect-ratio: 9 / 16; border-radius: 30px; object-fit: cover; }
+.kapi { position: absolute; left: 4%; bottom: 3%; width: 30%; }   /* ayağının altındaki gölge çizimin kendi gölgesi */
+
+/* bölümler */
+section.block { padding: 112px 0 0; }
+.label { display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 20px; color: var(--text-2); }
+.pin { width: 44px; height: 16px; flex: none; }
+h2 { margin-top: 12px; font-size: 40px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; max-width: 20ch; }
+.lead { margin-top: 16px; color: var(--text-2); max-width: 36rem; }
+
+.modes { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; border-top: 1px solid var(--line); }
+.mode { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 4px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.mode b { font-weight: 500; font-size: 19px; line-height: 24px; }
+.mode p { grid-column: 1; color: var(--text-2); font-size: 16px; line-height: 24px; }
+.mode .n { grid-row: 1; grid-column: 2; font: 400 13px/24px var(--mono); color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.shots { margin-top: 48px; display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.shots figure { flex: 0 0 176px; scroll-snap-align: start; }
+.shots img { width: 176px; aspect-ratio: 9 / 16; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgba(0, 0, 0, 0.05); background: var(--raised); }
+.shots figcaption { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--text-3); }
+
+.facts { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 48px; }
+.fact { padding: 24px 0; border-top: 1px solid var(--line); }
+.fact b { display: block; font-weight: 500; font-size: 19px; line-height: 24px; }
+.fact p { margin-top: 8px; color: var(--text-2); font-size: 16px; line-height: 24px; }
+
+.support { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.mail { font-size: 28px; line-height: 1.2; font-weight: 500; text-decoration: none; border-bottom: 3px solid var(--gold); transition: border-color 160ms var(--ease); }
+.mail:hover { border-bottom-color: var(--gold-ink); }
+.support ul { list-style: none; color: var(--text-2); }
+.support li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 24px; }
+.support .note { margin-top: 16px; font-size: 15px; color: var(--text-3); }
+
+footer { margin-top: 128px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; gap: 24px; align-items: center; height: 72px; font-size: 14px; color: var(--text-3); }
+footer a { text-decoration: none; color: var(--text-2); transition: color 160ms var(--ease); }
+footer a:hover { color: var(--text); }
+footer .right { margin-left: auto; font-family: var(--mono); font-size: 13px; }
+
+/* gizlilik sayfası */
+.doc { max-width: 720px; padding-top: 64px; }
+.doc h1 { font-size: 44px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; }
+.doc .meta { margin-top: 12px; font: 400 13px/20px var(--mono); color: var(--text-3); }
+.doc h2 { margin-top: 40px; font-size: 24px; line-height: 1.25; max-width: none; letter-spacing: 0; }
+.doc p { margin-top: 12px; color: var(--text-2); }
+.doc p strong { color: var(--text); font-weight: 500; }
+.doc code { font: 400 14px var(--mono); background: var(--raised); padding: 2px 6px; border-radius: 4px; }
+.doc a { text-decoration-color: var(--gold-ink); text-underline-offset: 3px; }
+
+/* tek giriş hareketi */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 420ms var(--ease) both; }
+  .rise.d1 { animation-delay: 60ms; } .rise.d2 { animation-delay: 120ms; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+}
+
+@media (max-width: 960px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; min-height: 0; padding-top: 48px; }
+  .hero h1 { font-size: 48px; }
+  .scene { max-width: 480px; width: 100%; margin: 0 auto; }
+  .modes { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .support { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; line-height: 26px; }
+  .wrap { padding: 0 20px; }
+  .nav .wrap { gap: 16px; }
+  .nav-links a:not(.keep) { display: none; }
+  .hero h1 { font-size: 40px; }
+  .hero .sub { font-size: 17px; line-height: 28px; }
+  .actions .btn { flex: 1 1 auto; }
+  section.block { padding-top: 80px; }
+  h2 { font-size: 32px; }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .mail { font-size: 22px; }
+  footer .wrap { flex-wrap: wrap; height: auto; padding-top: 20px; padding-bottom: 20px; gap: 12px 20px; }
+  footer .right { margin-left: 0; width: 100%; }
+  .doc { padding-top: 40px; } .doc h1 { font-size: 34px; }
+}
