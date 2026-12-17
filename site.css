@@ -116,6 +116,8 @@ dialog::backdrop { background: rgba(31, 27, 22, 0.45); }
 .addr span { overflow-wrap: anywhere; }
 .dlg-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
 .dlg-actions .btn { flex: 1 1 180px; }
+/* e-posta uygulaması yalnızca telefonda: bilgisayarda çoğu zaman kurulu posta programı yok */
+@media (hover: hover) and (pointer: fine) { .app-mail { display: none; } }
 .dlg-x { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: var(--text-2); font: 400 24px/1 system-ui, sans-serif; cursor: pointer; transition: background-color 160ms var(--ease); }
 .dlg-x:hover { background: var(--raised); }
 
