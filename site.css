@@ -104,6 +104,21 @@ footer a { text-decoration: none; color: var(--text-2); transition: color 160ms 
 footer a:hover { color: var(--text); }
 footer .right { margin-left: auto; font-family: var(--mono); font-size: 13px; }
 
+/* teste katıl penceresi */
+dialog { margin: auto; border: 0; padding: 0; border-radius: 16px; background: var(--card); color: var(--text); width: min(480px, calc(100% - 32px)); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+dialog:focus-visible { outline: none; }
+dialog::backdrop { background: rgba(31, 27, 22, 0.45); }
+.dlg { position: relative; padding: 28px 24px 24px; }
+.dlg h2 { margin: 0 40px 0 0; font-size: 28px; }
+.dlg p { margin-top: 12px; color: var(--text-2); font-size: 16px; line-height: 24px; }
+.dlg .kid { color: var(--text-3); font-size: 15px; }
+.addr { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 10px; background: var(--raised); font-size: 17px; }
+.addr span { overflow-wrap: anywhere; }
+.dlg-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+.dlg-actions .btn { flex: 1 1 180px; }
+.dlg-x { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: var(--text-2); font: 400 24px/1 system-ui, sans-serif; cursor: pointer; transition: background-color 160ms var(--ease); }
+.dlg-x:hover { background: var(--raised); }
+
 /* gizlilik sayfası */
 .doc { max-width: 720px; padding-top: 64px; }
 .doc h1 { font-size: 44px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; }
